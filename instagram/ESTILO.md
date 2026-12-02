@@ -247,3 +247,21 @@ Modelo completo de edição (cortes, zoom alternado, cartão com a cabeça na fr
 4. Cor "foto profissional" (seção 2) → fundo desfocado → transições → legendas → áudio → exportar como SDR bt709.
 5. Mostrar para ela 3–4 quadros do resultado e enviar o vídeo final. Ajustar o que ela pedir.
 6. O que ela aprovar ou rejeitar no estilo, **anote neste arquivo** para as próximas edições.
+
+## 10. Vídeo curto com frase na tela (aprovado por ela em 02/12/2026)
+
+Formato para quando ela manda um vídeo curto, sem fala, e a explicação vai na legenda do post
+(usado quando ela não pode gravar falando, por exemplo depois de um peeling).
+
+- **Frase principal na tela o tempo inteiro**, centralizada, na **metade de baixo** do vídeo
+  (topo do bloco em y ≈ 1080), **coluna estreita** (margens de 230 px dos lados), 3 linhas.
+- Letras **dos posts do feed, em branco**: frase em **Newsreader 64** (parte forte em itálico) e
+  subtítulo em **Inter Tight 32**. Sombra escura bem suave só para leitura. Nada de Montserrat/Cormorant aqui.
+- **"A explicação está na legenda."** entra **2 s depois** e fica até o fim, menor, centralizada
+  logo abaixo da frase (y ≈ 1380). Nada abaixo de y ≈ 1500.
+- Cenas na **ordem original**, sem câmera lenta. Cor "foto profissional" e grão fino como na seção 2.
+- **Música animada, que prenda a atenção.** Gymnopédie ela achou **triste** e Wallpaper ela **não gostou**.
+  **Aprovada: "Inspired" (Kevin MacLeod)**, usando o trecho mais animado (no teste, a partir de 63 s).
+  Quando ela não gostar, mande 3 opções curtas para ela escolher ouvindo.
+- Implementação: texto renderizado como PNG transparente (HTML + Google Fonts via Playwright) e
+  sobreposto no ffmpeg com `overlay` e `fade` de alfa.
