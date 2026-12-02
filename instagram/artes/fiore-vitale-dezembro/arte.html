@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f7f2eb;--soft:#efe6da;--ink:#2f241e;--ink2:#5f5046;--cafe:#4a3428;--dark:#1c0908;--ouro:#b89b6e}
+body{font-family:Jost,sans-serif;background:#888}
+.arte{width:1080px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.feed{height:1350px}.story{height:1920px}
+.topo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 110px;position:relative}
+.moldura{position:absolute;inset:48px 48px 0 48px;border:1.5px solid var(--ouro);border-bottom:none;opacity:.55;pointer-events:none}
+.mono{font-family:"Cormorant Garamond",serif;font-size:64px;color:var(--cafe);letter-spacing:.08em;width:116px;height:116px;border:1.5px solid var(--ouro);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:30px 0 50px}
+.selo{letter-spacing:.38em;font-size:26px;font-weight:500;color:var(--cafe);text-transform:uppercase;display:flex;align-items:center;gap:26px}
+.selo:before,.selo:after{content:"";width:70px;height:1.5px;background:var(--ouro)}
+h1{font-weight:300;font-size:138px;line-height:1.02;margin:46px 0 10px;color:var(--ink)}
+h1 em{white-space:nowrap;font-style:italic;color:var(--cafe);font-weight:300;display:block;font-size:112px}
+.estrela{color:var(--ouro);font-size:34px;letter-spacing:18px;margin:34px 0 34px}
+.texto{font-size:40px;line-height:1.45;font-weight:300;color:var(--ink2);max-width:780px}
+.texto b{font-weight:500;color:var(--ink)}
+.botao{margin-top:60px;background:var(--cafe);color:#f7f2eb;border-radius:999px;padding:30px 64px;font-size:34px;font-weight:400;letter-spacing:.04em;display:flex;align-items:center;gap:20px}
+.botao svg{width:40px;height:40px}
+.num{margin-top:22px;font-size:30px;color:var(--ink2);letter-spacing:.05em}
+.rodape{background:var(--dark);color:#e9dccb;text-align:center;padding:52px 80px 50px}
+.marca{font-family:"Cormorant Garamond",serif;font-size:62px;color:#f1e6d6;letter-spacing:.04em;line-height:1}.marca span{display:block;font-family:Jost;font-size:20px;letter-spacing:.5em;text-transform:uppercase;color:#cdb796;margin-bottom:12px}
+.locais{margin-top:22px;font-size:26px;letter-spacing:.22em;text-transform:uppercase;color:#d9c7af}
+.aviso{margin-top:20px;font-size:21px;color:#b9a68f;font-weight:300;line-height:1.4}
+.story .topo{padding-top:120px;padding-bottom:60px}
+.story h1{font-size:170px}.story h1 em{font-size:116px}
+.story .texto{font-size:46px}.story .rodape{padding:64px 80px 150px}
+.story .mono{margin-bottom:80px}
+</style></head><body>
+<template id="t">
+ <div class="topo"><div class="moldura"></div>
+  <div class="mono">FV</div>
+  <div class="selo">Apenas em dezembro</div>
+  <h1>Botox<em>+ preenchimento</em></h1>
+  <div class="estrela">✦ ✦ ✦</div>
+  <p class="texto">Condição especial para quem fizer <b style="white-space:nowrap">os dois procedimentos</b> neste mês.</p>
+  <div class="botao"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg>Chame no WhatsApp</div>
+ </div>
+ <div class="rodape">
+  <div class="marca"><span>Clínica</span>Fiore Vitale</div>
+  <div class="locais">Vila Isabel · Rio de Janeiro</div>
+  <div class="aviso">Procedimentos indicados após consulta avaliativa.<br>Os resultados variam de pessoa para pessoa.</div>
+ </div>
+</template>
+<div class="arte feed" id="feed"></div><br><div class="arte story" id="story"></div>
+<script>for(const id of['feed','story'])document.getElementById(id).append(document.getElementById('t').content.cloneNode(true))</script>
+</body></html>
