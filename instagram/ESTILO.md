@@ -295,7 +295,7 @@ Modelo completo de edição (cortes, zoom alternado, cartão com a cabeça na fr
 
 
 ## Vídeo "sem alterar a cor" (pedido dela em 02/12/2026)
-Quando ela pedir "só legenda e efeitos": nada de filtro de cor, conversão, grão ou desfoque. Só enquadramento
+Quando ela pedir "só legenda e efeitos": nada de filtro de cor, conversão, grão ou desfoque (e neste ela também tirou a música). Só enquadramento
 alternado 100%/112% com aproximação/brilho nas trocas de frase, legendas e música baixa. Confira que a cor
 ficou igual medindo um quadro (Y/U/V) do original e do final. Em cenário muito claro (sala branca), a legenda
 precisa de halo escuro mais forte e o destaque ganha "sombra" escura no lugar do brilho branco.
