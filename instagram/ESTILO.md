@@ -292,3 +292,11 @@ Modelo completo de edição (cortes, zoom alternado, cartão com a cabeça na fr
 4. Cor "foto profissional" (seção 2) → fundo desfocado → transições → legendas → áudio → exportar como SDR bt709.
 5. Mostrar para ela 3–4 quadros do resultado e enviar o vídeo final. Ajustar o que ela pedir.
 6. O que ela aprovar ou rejeitar no estilo, **anote neste arquivo** para as próximas edições.
+
+
+## Vídeo "sem alterar a cor" (pedido dela em 02/12/2026)
+Quando ela pedir "só legenda e efeitos": nada de filtro de cor, conversão, grão ou desfoque. Só enquadramento
+alternado 100%/112% com aproximação/brilho nas trocas de frase, legendas e música baixa. Confira que a cor
+ficou igual medindo um quadro (Y/U/V) do original e do final. Em cenário muito claro (sala branca), a legenda
+precisa de halo escuro mais forte e o destaque ganha "sombra" escura no lugar do brilho branco.
+Modelo: `exemplos/consulta-sem-cor.py` (conversa com paciente, plano aberto, sem cortes).
