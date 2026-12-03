@@ -260,8 +260,11 @@ Formato para quando ela manda um vídeo curto, sem fala, e a explicação vai na
 - **"A explicação está na legenda."** entra **2 s depois** e fica até o fim, menor, centralizada
   logo abaixo da frase (y ≈ 1380). Nada abaixo de y ≈ 1500.
 - Cenas na **ordem original**, sem câmera lenta. Cor "foto profissional" e grão fino como na seção 2.
-- **Música animada, que prenda a atenção.** Gymnopédie ela achou **triste** e Wallpaper ela **não gostou**.
-  **Aprovada: "Inspired" (Kevin MacLeod)**, usando o trecho mais animado (no teste, a partir de 63 s).
-  Quando ela não gostar, mande 3 opções curtas para ela escolher ouvindo.
+- **Música animada, que prenda a atenção.** Gymnopédie ela achou **triste**; Wallpaper e Easy Lemon ela **não
+  gostou**; Inspired foi aprovada uma vez (03/12) e depois **reprovada** ("sacanagem") — não use mais.
+  **Aprovadas:** "Lobby Time" (jazz calmo, vídeo de atendimento) e "Funky Chunk" (groove, vídeo do botox masculino),
+  ambas de Kevin MacLeod. Escolha pelo clima do vídeo e, na dúvida, mande 3 opções curtas para ela ouvir.
+- Cena muito clara (parede e chão brancos): a frase pode ir em **marrom**, mas **na parede clara, onde tem contraste**
+  (nunca sobre roupa/móvel escuro). Nunca passar texto sobre o rosto de ninguém em nenhum quadro.
 - Implementação: texto renderizado como PNG transparente (HTML + Google Fonts via Playwright) e
   sobreposto no ffmpeg com `overlay` e `fade` de alfa.
