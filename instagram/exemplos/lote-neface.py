@@ -44,7 +44,15 @@ CORDAO = {"preenchimento": ["cordao=270:390"]}   # cordão pendurado atrás dela
 CINE_A = ("curves=master='0/0.02 0.25/0.21 0.5/0.5 0.75/0.8 1/0.98':r='0/0 0.5/0.485 1/0.99':"
           "g='0/0.015 0.5/0.495 1/0.97':b='0/0.05 0.5/0.465 1/0.9',format=yuv420p,eq=saturation=0.88,format=rgb24,"
           "vignette=angle=0.5,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p")
-ACAB_VIDEO = {"clube": CINE_A, "clube2": CINE_A, "clube3": CINE_A, "perfiloplastia": ACAB_E, "preenchimento": PRE_PREENCH + SEL_G + ACAB_E}
+# versão 16 bits do CINE_A (15/12/2026): a de 8 bits fazia "ondulações" (degraus) nas paredes lisas
+TOM16 = TOM.replace("format=rgb24", "format=rgb48le")
+VINHETA = "pow(cos(0.5*hypot(X-W/2\\,Y-H/2)/hypot(W/2\\,H/2))\\,4)"
+CINE_A16 = ("curves=master='0/0.02 0.25/0.21 0.5/0.5 0.75/0.8 1/0.98':r='0/0 0.5/0.485 1/0.99':"
+            "g='0/0.015 0.5/0.495 1/0.97':b='0/0.05 0.5/0.465 1/0.9',"
+            "colorchannelmixer=rr=0.9055:rg=0.0858:rb=0.0087:gr=0.0255:gg=0.9658:gb=0.0087:br=0.0255:bg=0.0858:bb=0.8887,"
+            # vinheta: feita no pele.py (16 bits)
+            "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p10le")
+ACAB_VIDEO = {"clube": CINE_A16, "clube2": CINE_A16, "clube3": CINE_A16, "perfiloplastia": ACAB_E, "preenchimento": PRE_PREENCH + SEL_G + ACAB_E}
 BRILHO = "0.88"   # cenário claro (parede e roupa brancas): 1,0 ficou "estourado" para ela
 Y_FALA = 1430     # nestes vídeos ela aparece mais baixa: legenda na altura do colo, nunca no rosto
 
@@ -236,7 +244,8 @@ def montar(nome):
     ENXUTO[0] = nome in SIMPLES
     # cor: mesma sessão de gravação -> um ajuste por vídeo, calculado no arquivo mais longo
     maior = max(partes, key=lambda p: os.path.getsize(f"brutos/{p[0]}.bin"))[0]
-    cor = f"{TOM},{ACAB_VIDEO.get(nome, ACAB)}"
+    cor = f"{TOM16 if nome in SIMPLES else TOM},{ACAB_VIDEO.get(nome, ACAB)}"
+    teto = 1023 if nome in SIMPLES else 255   # 10 bits nos vídeos novos
     SEG = {f: falas(f, j) for f, j in partes}
     lista, gi = [], 0
     for f, _ in partes:
@@ -252,7 +261,7 @@ def montar(nome):
             vf = f"{base},{cor}"
             if gi > 0 and gi % 2 == 0:
                 vf += (",split[a][b];[b]gblur=sigma=30[g];"
-                       "[a][g]blend=c0_expr='min(255\\,A+B*0.4*max(0\\,1-T/0.3))':c1_expr=A:c2_expr=A")
+                       f"[a][g]blend=c0_expr='min({teto}\\,A+B*0.4*max(0\\,1-T/0.3))':c1_expr=A:c2_expr=A")
             out = f"{pasta}/trechos/{gi:02d}.mp4"; lista.append(f"file 'trechos/{gi:02d}.mp4'")
             if not os.path.exists(out):
                 sh("ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", f"brutos/{f}.bin",
@@ -278,7 +287,7 @@ def montar(nome):
         print(nome + ": " + " ".join(w["texto"] for w in palavras_cortado(pasta)), flush=True); return
     com = f"{pasta}/com-fundo.mkv"
     if nome in SIMPLES and not os.path.exists(com):   # sem desfoque; efeito de pele "Suave"
-        sh("python3", "-I", f"{IG}/pele.py", corte, com, "0.5")
+        sh("python3", "-I", f"{IG}/pele.py", corte, com, "0.5", "0.5")
     if not os.path.exists(com):
         os.path.exists(f"{pasta}/mascara.mkv") or sh("python3", "-I", f"{IG}/recorte.py", corte, f"{pasta}/mascara.mkv")
         sh("python3", "-I", f"{IG}/desfoque.py", corte, f"{pasta}/mascara.mkv", f"{pasta}/fundo.mkv", "10", *CORDAO.get(nome, []))
@@ -298,8 +307,8 @@ def montar(nome):
               f"loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000,apad=whole_dur={total:.2f}[a]")
     final = f"{pasta}/{nome}-bruto.mp4"
     sh("ffmpeg", "-v", "error", "-y", "-i", com, "-i", os.path.join(AQUI, "../../musica/gymnopedie.mp3"), "-filter_complex",
-       f"[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,noise=c0s=2:c0f=t,ass={pasta}/legendas.ass:fontsdir={IG}/fontes[v];{af}", "-map", "[v]", "-map", "[a]",
-       "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p", "-r", "30",
+       f"[0:v]scale=out_color_matrix=bt709:out_range=tv:sws_dither=ed,format=yuv420p,noise=c0s=2:c0f=t,ass={pasta}/legendas.ass:fontsdir={IG}/fontes[v];{af}", "-map", "[v]", "-map", "[a]",
+       "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-x264-params", "aq-mode=3:deblock=-1,-1", "-pix_fmt", "yuv420p", "-r", "30",
        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", final)
     shutil.rmtree(f"{pasta}/trechos", ignore_errors=True)
