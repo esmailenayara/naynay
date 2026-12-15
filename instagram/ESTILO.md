@@ -306,3 +306,8 @@ Vídeo que só mostra fotos mais para frente: logo no 1º quadro passam TODOS os
 sem fade entre eles) até a parte em que entram um por um. "Começo sem imagem não prende as pessoas."
 No plano de fotos, a janela começa em `None` (= 0 s). Depois ela pediu que as fotos continuassem passando até o FIM
 (os 6 casos em duas voltas, ~2 s cada). Ver `exemplos/neface-plano-fotos.py` ("final").
+## Decisões de 15/12/2026 (Clube do Botox)
+- **Cor:** "cinema quente dourado" (opção A, `CINE_A` em exemplos/lote-neface.py). Ela gostou.
+- **Sem música em nenhum vídeo daqui pra frente** (pedido dela).
+- **Sem desfoque de fundo** quando o vídeo original já vem com o fundo desfocado (modo retrato do iPhone).
+- **Pausas curtas:** cortar o respiro antes da 1ª e depois da última palavra de cada trecho (palavra + 0,15 s) e encurtar pausas no meio da fala maiores que 0,38 s para ~0,24 s. Ela se incomodou com as pausas entre os trechos.

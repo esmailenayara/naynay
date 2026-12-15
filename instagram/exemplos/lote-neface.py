@@ -37,8 +37,14 @@ SEL_G = ("format=gbrp,huesaturation=colors=r+m:saturation=-0.35:hue=6:strength=1
 # (-40%) e nos amarelos (-45%), e um toque frio
 SEL_K = ("format=gbrp,huesaturation=colors=r+m:saturation=-0.4:hue=4:strength=1,huesaturation=colors=y:saturation=-0.45:strength=1,"
          "colorbalance=rm=-0.02:bm=0.03:rh=-0.01:bh=0.02,format=rgb24,")
+# a partir do Clube (15/12/2026): sem desfoque (o fundo original já é desfocado), sem música e pausas curtas entre as falas
+SIMPLES = {"clube", "clube2", "clube3"}
+ENXUTO = [False]
 CORDAO = {"preenchimento": ["cordao=270:390"]}   # cordão pendurado atrás dela (ver desfoque.py)
-ACAB_VIDEO = {"perfiloplastia": ACAB_E, "preenchimento": PRE_PREENCH + SEL_G + ACAB_E}
+CINE_A = ("curves=master='0/0.02 0.25/0.21 0.5/0.5 0.75/0.8 1/0.98':r='0/0 0.5/0.485 1/0.99':"
+          "g='0/0.015 0.5/0.495 1/0.97':b='0/0.05 0.5/0.465 1/0.9',format=yuv420p,eq=saturation=0.88,format=rgb24,"
+          "vignette=angle=0.5,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p")
+ACAB_VIDEO = {"clube": CINE_A, "clube2": CINE_A, "clube3": CINE_A, "perfiloplastia": ACAB_E, "preenchimento": PRE_PREENCH + SEL_G + ACAB_E}
 BRILHO = "0.88"   # cenário claro (parede e roupa brancas): 1,0 ficou "estourado" para ela
 Y_FALA = 1430     # nestes vídeos ela aparece mais baixa: legenda na altura do colo, nunca no rosto
 
@@ -54,6 +60,9 @@ VIDEOS = {
  "julie":    [("v03", None), ("v02", [(31.1, 99)]), ("v01", [(24.3, 99)])],
  "perfiloplastia": [("n1", None)],
  "preenchimento": [("n2", None)],
+ "clube":    [("k1", None), ("k2", None), ("k3", None), ("k4", None), ("k5", None), ("k6", None), ("k7", None)],   # Clube do Botox (15/12/2026)
+ "clube2":   [("m1", None), ("m2", None), ("m3", None), ("m4", None), ("m5", None), ("m6", None), ("m7", None)],   # Clube do Botox, 2ª versão
+ "clube3":   [("p1", None), ("p2", None), ("p3", None), ("p4", None), ("p5", None)],   # Clube do Botox, 3ª versão (ruga)
  "final":    [("f5", [(8.1, 99)]), ("f4", None), ("f2", [(8.6, 99)]), ("f1", [(0, 9.5), (23.5, 99)])],
 }
 # palavras de destaque (entram sozinhas, depois da frase)
@@ -66,6 +75,9 @@ DESTAQUE = {
  "julie": ["oculos escuros", "ne face", "leveza", "acessorio"],
  "perfiloplastia": ["perfiloplastia", "equilibrio", "queixo", "individualizada", "harmonia"],
  "preenchimento": ["inchado", "fofao", "sustentacao", "anatomia", "quando parar", "se reconhecer"],
+ "clube": ["clube do botox", "descansado", "exclusivo", "prioridade", "brinde", "vico", "janeiro"],
+ "clube2": ["clube do botox", "faz tempo", "do zero", "tres aplicacoes", "exclusivo", "prioridade", "direct"],
+ "clube3": ["ruga", "nao se mantem", "aprofundando", "prejuizo", "dentes", "clube do botox", "clube"],
  "final": ["mudanca", "seguras", "ne face", "17 ml", "consulta", "para voce"],
 }
 # correções do texto da legenda: (arquivo, sequência como foi transcrita) -> sequência certa (mesmo nº de palavras)
@@ -96,6 +108,18 @@ def falas(f, janelas):
     seg = [[max(0, a - 0.08), min(dur, b + 0.10)] for a, b in reg]
     if seg:   # fim do arquivo: a última palavra costuma morrer baixinho (abaixo de -30 dB); folga de 0,4 s
         seg[-1][1] = min(dur, seg[-1][1] + 0.4)
+        if ENXUTO[0]:   # corta respiro antes da 1ª e depois da última palavra do arquivo
+            seg[0][0] = max(seg[0][0], P[0]["ini"] - 0.10)
+            seg[-1][1] = min(dur, max(P[-1]["fim"] + 0.15, seg[-1][0] + 0.3))
+            for x, y in zip(P, P[1:]):   # pausa no meio da fala maior que 0,38 s: fica com ~0,24 s
+                if y["ini"] - x["fim"] > 0.38:
+                    c0, c1 = x["fim"] + 0.14, y["ini"] - 0.10
+                    novo_ = []
+                    for sa, sb in seg:
+                        if sb <= c0 or sa >= c1: novo_.append([sa, sb]); continue
+                        if c0 - sa > 0.12: novo_.append([sa, c0])
+                        if sb - c1 > 0.12: novo_.append([c1, sb])
+                    seg = novo_
     if janelas:
         out = []
         for a, b in seg:
@@ -154,7 +178,8 @@ CORR_GERAL = [(de, para) for _, de, para in CORR] + [
  ("gostado que vem", "gostaram do-que veem"), ("do que vem", "do que veem"), ("medida e certa", "medida é-certa certa"),
  ("contornes mais", "contornos mais"), ("perfez em", "Perfis em"), ("quantas ml", "Quantos ml"),
  ("com o o metodo", "com o _ método"), ("de foto e de lado", "de foto _ de lado"), ("escondiam que ela", "escondiam o-que ela"),
- ("tirar a foto", "tirar _ foto"), ("nao gosta de tirar fatia", "Não gosto de tirar foto"), ("nao gosta de mirar", "não gosto de me-olhar"), ("lábio e mesmo", "lábio e mento."), ("labio e mesmo", "lábio e mento."), ("tres pao", "três pontos"), ("3 pao", "três pontos"), ("sonônimo", "sinônimo"), ("sonorio de", "sinônimo de"), ("de fofo na", "de fofão na"), ("sononimo", "sinônimo"), ("acido aluronico", "ácido hialurônico"), ("o astroluronico", "o ácido-hialurônico"), ("pedas de", "perdas de"), ("espectro de fofao", "aspecto de fofão"), ("na fase", "na face"), ("nao gosta de tirar pato", "Não gosto de tirar foto"), ("entao vem um", "Então, veio um"), ("michel me vamos conversar", "Me chama e-vamos conversar."), ("michelin me vamos conversar", "Me chama e-vamos conversar."), ("super especial casamento", "super especial, o-casamento"),
+ ("tirar a foto", "tirar _ foto"), ("nao gosta de tirar fatia", "Não gosto de tirar foto"), ("nao gosta de mirar", "não gosto de me-olhar"), ("lábio e mesmo", "lábio e mento."), ("labio e mesmo", "lábio e mento."), ("tres pao", "três pontos"), ("3 pao", "três pontos"), ("sonônimo", "sinônimo"), ("sonorio de", "sinônimo de"), ("de fofo na", "de fofão na"), ("sononimo", "sinônimo"), ("acido aluronico", "ácido hialurônico"), ("o astroluronico", "o ácido-hialurônico"), ("pedas de", "perdas de"), ("espectro de fofao", "aspecto de fofão"), ("na fase", "na face"), ("nao gosta de tirar pato", "Não gosto de tirar foto"), ("mais visto", "Mais viço"), ("sabe o que e eu", "Sabe o que _ eu"), ("estimam o oncolageno", "estimulam _ colágeno"), ("por direto", "por direct."), ("antes e a marca", "antes, e a marca"), ("de-antes e a marca", "de-antes, e a marca"), ("ano comente clube", "ano. Comente CLUBE"), ("para voce rosto", "para o-seu rosto"), ("comenta clube", "Comenta CLUBE"), ("o mais verde em consultorio", "eu-mais vejo em _ consultório?"), ("eu criar esse", "eu criei esse"), ("comente o clube", "comente _ CLUBE"), ("botoxe", "Botox"), ("tuidinho", "tudinho."), ("botox se passa", "Botox _ passa,"), ("forca diante", "força de-antes,"), ("melhor montar", "melhor manter"), ("tempo certo a expressao", "tempo certo, a expressão"), ("o que mais diverso em constorio", "o que eu-mais vejo em consultório?"), ("cansado e de novo", "cansado _ de novo"), ("informacoes depois direct", "informações por direct."), ("comente clube", "comente CLUBE"), ("voce ja ouviu falar", "_ já ouviu falar?"), ("rosto e descansado", "rosto _ descansado."), ("comenta a clube", "Comenta _ CLUBE"), ("e tem mais de brinde", "E tem mais, de brinde,"), ("clube do botox", "Clube do Botox,"), ("entao vem um", "Então, veio um"), ("michel me vamos conversar", "Me chama e-vamos conversar."), ("michelin me vamos conversar", "Me chama e-vamos conversar."), ("super especial casamento", "super especial, o-casamento"),
+ ("sabe o que e eumais", "Sabe o que _ eu-mais"), ("estimam o oncolageno", "estimulam _ colágeno"), ("por direto", "por direct."), ("antes e a marca", "antes, e a marca"), ("de-antes e a marca", "de-antes, e a marca"), ("ano comente clube", "ano. Comente CLUBE"),
 ]
 
 
@@ -208,6 +233,7 @@ def legendas(nome, itens, novo, total):
 def montar(nome):
     pasta = f"edicao/{nome}"; os.makedirs(f"{pasta}/trechos", exist_ok=True)
     partes = VIDEOS[nome]
+    ENXUTO[0] = nome in SIMPLES
     # cor: mesma sessão de gravação -> um ajuste por vídeo, calculado no arquivo mais longo
     maior = max(partes, key=lambda p: os.path.getsize(f"brutos/{p[0]}.bin"))[0]
     cor = f"{TOM},{ACAB_VIDEO.get(nome, ACAB)}"
@@ -251,6 +277,8 @@ def montar(nome):
     if ETAPA == "corte":
         print(nome + ": " + " ".join(w["texto"] for w in palavras_cortado(pasta)), flush=True); return
     com = f"{pasta}/com-fundo.mkv"
+    if nome in SIMPLES and not os.path.exists(com):
+        sh("ffmpeg", "-v", "error", "-y", "-i", corte, "-c", "copy", com)
     if not os.path.exists(com):
         os.path.exists(f"{pasta}/mascara.mkv") or sh("python3", "-I", f"{IG}/recorte.py", corte, f"{pasta}/mascara.mkv")
         sh("python3", "-I", f"{IG}/desfoque.py", corte, f"{pasta}/mascara.mkv", f"{pasta}/fundo.mkv", "10", *CORDAO.get(nome, []))
@@ -265,6 +293,9 @@ def montar(nome):
           f"[1:a]aresample=48000,atrim=0:{total:.2f},volume=0.22,afade=t=in:d=1,afade=t=out:st={total-1.5:.2f}:d=1.5[mus];"
           f"[mus][chave]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=400[musb];"
           f"[voz][musb]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000[a]")
+    if nome in SIMPLES:   # só a voz
+        af = (f"[0:a]highpass=f=80,afftdn=nf=-25,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,"
+              f"loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000,apad=whole_dur={total:.2f}[a]")
     final = f"{pasta}/{nome}-bruto.mp4"
     sh("ffmpeg", "-v", "error", "-y", "-i", com, "-i", os.path.join(AQUI, "../../musica/gymnopedie.mp3"), "-filter_complex",
        f"[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,noise=c0s=2:c0f=t,ass={pasta}/legendas.ass:fontsdir={IG}/fontes[v];{af}", "-map", "[v]", "-map", "[a]",
