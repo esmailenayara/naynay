@@ -79,7 +79,7 @@ def aplicar(nome, exemplo=None):
         ins += ["-loop", "1", "-framerate", "30", "-i", F + foto, "-loop", "1", "-i", f"{pasta}/mfus{k}.png"]
         en = f"between(t,{a:.3f},{b:.3f})"
         fc += (f"[{idx}:v]scale=w='trunc(1080*{z}/2)*2':h=-2:eval=frame:flags=lanczos,crop=1080:{h}:'(iw-1080)*{fx}':'(ih-{h})*0.45',"
-               f"format=rgba,fade=t=in:st={a:.3f}:d=0.2:alpha=1[f{k}];[{idx+1}:v]format=gray[mf{k}];[f{k}][mf{k}]alphamerge[c{k}];"
+               f"format=rgba{'' if any(abs(a - bb) < 0.02 for _, bb, *_ in J) or a < 0.02 else f',fade=t=in:st={a:.3f}:d=0.2:alpha=1'}[f{k}];[{idx+1}:v]format=gray[mf{k}];[f{k}][mf{k}]alphamerge[c{k}];"
                f"[{ult}][c{k}]overlay=0:0:enable='{en}'[cena{k+1}];")
         ult, idx = f"cena{k+1}", idx + 2
     fc += f"[{ult}][pes]overlay=0:{DESCER}:shortest=1[comfoto];"

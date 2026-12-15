@@ -45,7 +45,10 @@ PLANO = {
            ("isso de todos", "e hoje", "julie-3-lado-esq.jpg", "depois", None, None),
            ("e hoje", None, "julie-1-frente.jpg", None, None, None)],
  # montagem: os 6 casos em sequência durante "Rostos mais leves ... mais seguras"
- "final": [("rostos mais leves", "todos esses", ["carla-1-frente.jpg", "juliana-perfil.jpg", "monique-ultima-etapa.jpg",
+ # abertura (pedido dela 15/12/2026): já no 1º quadro, os 6 antes e depois passando rápido até "Rostos mais leves"
+ "final": [(None, "rostos mais leves", ["carla-1-frente.jpg", "juliana-perfil.jpg", "monique-ultima-etapa.jpg",
+            "gabriela-mae.jpg", "renata.jpg", "julie-1-frente.jpg"], None, [None] * 6, [None] * 6),
+           ("rostos mais leves", "todos esses", ["carla-1-frente.jpg", "juliana-perfil.jpg", "monique-ultima-etapa.jpg",
             "gabriela-mae.jpg", "renata.jpg", "julie-1-frente.jpg"], None,
             [None, RI, None, RI, None, None], [None] * 6)],   # sem nomes nas fotos (pedido dela)
 }
@@ -62,7 +65,7 @@ def achar(ws, frase, depois_de=0.0):
 def janelas(nome, ws, total):
     out, t = [], 0.0
     for ini, fim, foto, foco, baixo, titulo in PLANO[nome]:
-        a = achar(ws, ini, t); b = achar(ws, fim, a) if fim else total
+        a = achar(ws, ini, t) if ini else 0.0; b = achar(ws, fim, a) if fim else total
         if isinstance(foto, list):   # montagem: divide o trecho igualmente
             n = len(foto); d = (b - a) / n
             for k in range(n):

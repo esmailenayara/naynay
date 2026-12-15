@@ -300,3 +300,8 @@ alternado 100%/112% com aproximação/brilho nas trocas de frase, legendas e mú
 ficou igual medindo um quadro (Y/U/V) do original e do final. Em cenário muito claro (sala branca), a legenda
 precisa de halo escuro mais forte e o destaque ganha "sombra" escura no lugar do brilho branco.
 Modelo: `exemplos/consulta-sem-cor.py` (conversa com paciente, plano aberto, sem cortes).
+
+## Abertura com antes e depois acelerados (pedido dela em 15/12/2026)
+Vídeo que só mostra fotos mais para frente: logo no 1º quadro passam TODOS os antes e depois rápido (~0,5 s cada,
+sem fade entre eles) até a parte em que entram um por um. "Começo sem imagem não prende as pessoas."
+No plano de fotos, a janela começa em `None` (= 0 s). Ver `exemplos/neface-plano-fotos.py` ("final").
