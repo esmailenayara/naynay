@@ -277,8 +277,8 @@ def montar(nome):
     if ETAPA == "corte":
         print(nome + ": " + " ".join(w["texto"] for w in palavras_cortado(pasta)), flush=True); return
     com = f"{pasta}/com-fundo.mkv"
-    if nome in SIMPLES and not os.path.exists(com):
-        sh("ffmpeg", "-v", "error", "-y", "-i", corte, "-c", "copy", com)
+    if nome in SIMPLES and not os.path.exists(com):   # sem desfoque; efeito de pele "Suave"
+        sh("python3", "-I", f"{IG}/pele.py", corte, com, "0.5")
     if not os.path.exists(com):
         os.path.exists(f"{pasta}/mascara.mkv") or sh("python3", "-I", f"{IG}/recorte.py", corte, f"{pasta}/mascara.mkv")
         sh("python3", "-I", f"{IG}/desfoque.py", corte, f"{pasta}/mascara.mkv", f"{pasta}/fundo.mkv", "10", *CORDAO.get(nome, []))
