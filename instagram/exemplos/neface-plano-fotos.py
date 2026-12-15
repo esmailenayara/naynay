@@ -50,7 +50,10 @@ PLANO = {
             "gabriela-mae.jpg", "renata.jpg", "julie-1-frente.jpg"], None, [None] * 6, [None] * 6),
            ("rostos mais leves", "todos esses", ["carla-1-frente.jpg", "juliana-perfil.jpg", "monique-ultima-etapa.jpg",
             "gabriela-mae.jpg", "renata.jpg", "julie-1-frente.jpg"], None,
-            [None, RI, None, RI, None, None], [None] * 6)],   # sem nomes nas fotos (pedido dela)
+            [None, RI, None, RI, None, None], [None] * 6),   # sem nomes nas fotos (pedido dela)
+           # e continuam passando até o fim (pedido dela 15/12/2026): os 6, duas voltas
+           ("todos esses", None, ["carla-1-frente.jpg", "juliana-perfil.jpg", "monique-ultima-etapa.jpg",
+            "gabriela-mae.jpg", "renata.jpg", "julie-1-frente.jpg"] * 2, None, [None] * 12, [None] * 12)],
 }
 
 

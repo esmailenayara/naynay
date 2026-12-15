@@ -304,4 +304,5 @@ Modelo: `exemplos/consulta-sem-cor.py` (conversa com paciente, plano aberto, sem
 ## Abertura com antes e depois acelerados (pedido dela em 15/12/2026)
 Vídeo que só mostra fotos mais para frente: logo no 1º quadro passam TODOS os antes e depois rápido (~0,5 s cada,
 sem fade entre eles) até a parte em que entram um por um. "Começo sem imagem não prende as pessoas."
-No plano de fotos, a janela começa em `None` (= 0 s). Ver `exemplos/neface-plano-fotos.py` ("final").
+No plano de fotos, a janela começa em `None` (= 0 s). Depois ela pediu que as fotos continuassem passando até o FIM
+(os 6 casos em duas voltas, ~2 s cada). Ver `exemplos/neface-plano-fotos.py` ("final").
