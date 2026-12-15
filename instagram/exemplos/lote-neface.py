@@ -38,7 +38,13 @@ SEL_G = ("format=gbrp,huesaturation=colors=r+m:saturation=-0.35:hue=6:strength=1
 SEL_K = ("format=gbrp,huesaturation=colors=r+m:saturation=-0.4:hue=4:strength=1,huesaturation=colors=y:saturation=-0.45:strength=1,"
          "colorbalance=rm=-0.02:bm=0.03:rh=-0.01:bh=0.02,format=rgb24,")
 # a partir do Clube (15/12/2026): sem desfoque (o fundo original já é desfocado), sem música e pausas curtas entre as falas
-SIMPLES = {"clube", "clube2", "clube3"}
+# PADRÃO PARA TODO VÍDEO NOVO (decisão dela, 15/12/2026): cor de cinema dourada em 16 bits (sem ondulações
+# na parede), pele "Suave", sem desfoque, sem música e pausas curtas. Só os vídeos antigos (já aprovados no
+# jeito anterior) ficam de fora, para poderem ser refeitos iguais.
+ANTIGOS = {"carla", "juliana", "monique", "gabriela", "renata", "julie", "perfiloplastia", "preenchimento", "final"}
+class _Novos:
+    def __contains__(self, nome): return nome not in ANTIGOS
+SIMPLES = _Novos()
 ENXUTO = [False]
 CORDAO = {"preenchimento": ["cordao=270:390"]}   # cordão pendurado atrás dela (ver desfoque.py)
 CINE_A = ("curves=master='0/0.02 0.25/0.21 0.5/0.5 0.75/0.8 1/0.98':r='0/0 0.5/0.485 1/0.99':"
@@ -244,7 +250,7 @@ def montar(nome):
     ENXUTO[0] = nome in SIMPLES
     # cor: mesma sessão de gravação -> um ajuste por vídeo, calculado no arquivo mais longo
     maior = max(partes, key=lambda p: os.path.getsize(f"brutos/{p[0]}.bin"))[0]
-    cor = f"{TOM16 if nome in SIMPLES else TOM},{ACAB_VIDEO.get(nome, ACAB)}"
+    cor = f"{TOM16 if nome in SIMPLES else TOM},{ACAB_VIDEO.get(nome, CINE_A16 if nome in SIMPLES else ACAB)}"
     teto = 1023 if nome in SIMPLES else 255   # 10 bits nos vídeos novos
     SEG = {f: falas(f, j) for f, j in partes}
     lista, gi = [], 0

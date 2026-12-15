@@ -306,7 +306,10 @@ Vídeo que só mostra fotos mais para frente: logo no 1º quadro passam TODOS os
 sem fade entre eles) até a parte em que entram um por um. "Começo sem imagem não prende as pessoas."
 No plano de fotos, a janela começa em `None` (= 0 s). Depois ela pediu que as fotos continuassem passando até o FIM
 (os 6 casos em duas voltas, ~2 s cada). Ver `exemplos/neface-plano-fotos.py` ("final").
-## Decisões de 15/12/2026 (Clube do Botox)
+## Decisões de 15/12/2026 (Clube do Botox) — PADRÃO PARA TODO VÍDEO NOVO
+Em `exemplos/lote-neface.py` isso já é automático: qualquer nome novo em VIDEOS (fora de `ANTIGOS`) sai com
+cor CINE_A16 em 16 bits + pele Suave + sem desfoque + sem música + pausas curtas. Ela aprovou ("ficou perfeito").
+**Nunca voltar a aplicar curvas de cor em 8 bits (rgb24/yuv420p) no meio do processo:** isso cria ondulações na parede.
 - **Cor:** "cinema quente dourado" (opção A, `CINE_A` em exemplos/lote-neface.py). Ela gostou.
 - **Sem música em nenhum vídeo daqui pra frente** (pedido dela).
 - **Sem desfoque de fundo** quando o vídeo original já vem com o fundo desfocado (modo retrato do iPhone).
