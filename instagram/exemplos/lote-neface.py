@@ -1,6 +1,6 @@
 """NE Face — edição bruta dos 6 casos (cortes, cor aprovada, fundo desfocado, transições, legendas, música).
 Uso: python3 -I montar_lote.py [nome ...]   (sem nome = todos)"""
-import json, os, re, shutil, subprocess, sys, unicodedata
+import math, json, os, re, shutil, subprocess, sys, unicodedata
 
 AQUI = os.path.dirname(os.path.abspath(__file__)); os.chdir(AQUI)
 IG = "/home/user/naynay/instagram"
@@ -79,6 +79,8 @@ VIDEOS = {
  "clube3":   [("p1", None), ("p2", None), ("p3", None), ("p4", None), ("p5", None)],   # Clube do Botox, 3ª versão (ruga)
  "final":    [("f5", [(8.1, 99)]), ("f4", None), ("f2", [(8.6, 99)]), ("f1", [(0, 9.5), (23.5, 99)])],
 }
+# endireitar um take (graus, + = horário) quando ela ficou torta; o zoom esconde os cantos
+ROT = {"p1": 4}
 # palavras de destaque (entram sozinhas, depois da frase)
 DESTAQUE = {
  "carla": ["3 ml", "ne face", "firme", "lugar certo"],
@@ -259,7 +261,12 @@ def montar(nome):
             z = 1.0 if gi % 2 == 0 else 1.12
             w, h = 1080 / z, 1920 / z
             x = min(max(540 - w / 2, 0), 1080 - w); y = min(max(940 - h * 0.45, 0), 1920 - h)
-            base = f"{REC},crop={w:.0f}:{h:.0f}:{x:.0f}:{y:.0f},scale=1080:1920:flags=lanczos,setsar=1"
+            rot = ""
+            if ROT.get(f):
+                t = math.radians(abs(ROT[f])); zr = math.cos(t) + 1920 / 1080 * math.sin(t) + 0.005
+                rot = (f",rotate={ROT[f]}*PI/180:ow=iw:oh=ih,scale=trunc(1080*{zr:.4f}/2)*2:trunc(1920*{zr:.4f}/2)*2,"
+                       f"crop=1080:1920")
+            base = f"{REC}{rot},crop={w:.0f}:{h:.0f}:{x:.0f}:{y:.0f},scale=1080:1920:flags=lanczos,setsar=1"
             if gi > 0 and gi % 2 == 1:
                 p = "min(t/0.45\\,1)"; kz = f"(1+0.07*{p}*(2-{p}))"
                 base += (f",scale=w='trunc(1080*{kz}/2)*2':h='trunc(1920*{kz}/2)*2':eval=frame:flags=bicubic,"

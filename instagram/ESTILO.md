@@ -315,4 +315,5 @@ cor CINE_A16 em 16 bits + pele Suave + sem desfoque + sem música + pausas curta
 - **Sem desfoque de fundo** quando o vídeo original já vem com o fundo desfocado (modo retrato do iPhone).
 - **Pele "Suave":** `instagram/pele.py` (força 0,5) — uniformiza e dá leve viço só na pele, sem mexer em olhos/traços. Ela escolheu Suave (não Médio).
 - **Sem "ondulações" na parede:** cor em 16 bits (`TOM16` + `CINE_A16`), trechos em 10 bits, vinheta feita no pele.py, exportação com dither e aq-mode=3. Em 8 bits a curva de cor criava degraus nas paredes lisas e ela reclamou.
+- **Endireitar take torto:** `ROT = {"arquivo": graus}` no lote (gira e dá zoom para esconder os cantos). Clube 3, 1º take: 4°.
 - **Pausas curtas:** cortar o respiro antes da 1ª e depois da última palavra de cada trecho (palavra + 0,15 s) e encurtar pausas no meio da fala maiores que 0,38 s para ~0,24 s. Ela se incomodou com as pausas entre os trechos.
